@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çınar Telekom</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif;text-align:center;padding:25px 15px}
+main{max-width:450px;margin:auto}
+h1{color:#dfbd75;font-size:32px;margin-bottom:5px}
+h2{color:#dfbd75;font-size:15px;letter-spacing:3px}
+.panel{background:#202020;border:1px solid #806638;border-radius:18px;padding:20px;margin:25px 0 15px}
+.iban{font-size:17px;color:#f4dfae;overflow-wrap:anywhere;user-select:all}
+a,button{display:block;width:100%;padding:17px;margin:12px 0;border:1px solid #806638;border-radius:12px;background:#202020;color:#dfbd75;text-decoration:none;font-size:17px;font-weight:bold;cursor:pointer}
+button{background:#dfbd75;color:#111}
+footer{color:#dfbd75;font-size:14px;line-height:1.8;margin-top:30px}
+.logo{font-size:55px}
+</style>
+</head>
+<body>
+<main>
+<div class="logo">📱</div>
+<h1>ÇINAR TELEKOM</h1>
+<h2>TEKNOLOJİ MERKEZİ</h2>
+<div class="panel">
+<h3>🏦 Garanti BBVA</h3>
+<p>Hesap Sahibi</p>
+<strong>Kadir Demir</strong>
+<p>IBAN Numarası</p>
+<p class="iban">TR56 0006 2001 0000 0006 2957 36</p>
+<button onclick="copyIBAN()">IBAN KOPYALA</button>
+<p id="status" role="status"></p>
+</div>
+<a href="https://www.instagram.com/cinartelekom/">📸 Instagram</a>
+<a href="https://www.facebook.com/share/1ANV3f1k6G/?mibextid=wwXIfr">Facebook</a>
+<a href="https://wa.me/905332523366">💬 WhatsApp</a>
+<a href="tel:+905332523366">📞 Bizi Arayın</a>
+<a href="https://www.google.com/maps/search/?api=1&query=Cinar+Telekom+Alasehir">📍 Mağaza Konumumuz</a>
+<footer>Sevgi Yolu İş Bankası Altı<br>Alaşehir / Manisa<br><br>GÜVEN • KALİTE • TEKNOLOJİ</footer>
+</main>
+<script>
+async function copyIBAN(){
+try{
+await navigator.clipboard.writeText("TR560006200100000006295736");
+document.getElementById("status").textContent="IBAN kopyalandı ✓";
+}catch(e){
+document.getElementById("status").textContent="IBAN numarasını basılı tutarak kopyalayabilirsiniz.";
+}
+}
+</script>
+</body>
+</html>
