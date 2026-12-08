@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -11,7 +12,18 @@ main{max-width:450px;margin:auto}
 h1{color:#dfbd75;font-size:32px;margin-bottom:5px}
 h2{color:#dfbd75;font-size:15px;letter-spacing:3px}
 .panel{background:#202020;border:1px solid #806638;border-radius:18px;padding:20px;margin:25px 0 15px}
-.iban{font-size:17px;color:#f4dfae;overflow-wrap:anywhere;user-select:all}
+.iban{
+display:block;
+width:100%;
+font-size:clamp(10px,3.3vw,16px);
+font-weight:bold;
+color:#dfbd75;
+white-space:nowrap;
+padding:15px 4px;
+border:1px solid #806638;
+border-radius:12px;
+user-select:all;
+}
 a,button{display:block;width:100%;padding:17px;margin:12px 0;border:1px solid #806638;border-radius:12px;background:#202020;color:#dfbd75;text-decoration:none;font-size:17px;font-weight:bold;cursor:pointer}
 button{background:#dfbd75;color:#111}
 footer{color:#dfbd75;font-size:14px;line-height:1.8;margin-top:30px}
