@@ -4,30 +4,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="format-detection" content="telephone=no"><title>Çınar Telekom</title>
+<meta name="format-detection" content="telephone=no">
+<title>Çınar Telekom</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif;text-align:center;padding:25px 15px}
+body{
+margin:0;
+background:#101010;
+color:white;
+font-family:Arial,sans-serif;
+text-align:center;
+padding:25px 15px
+}
 main{max-width:450px;margin:auto}
 h1{color:#dfbd75;font-size:32px;margin-bottom:5px}
 h2{color:#dfbd75;font-size:15px;letter-spacing:3px}
-.panel{background:#202020;border:1px solid #806638;border-radius:18px;padding:20px;margin:25px 0 15px}
+.logo{font-size:55px}
+.panel{
+background:#202020;
+border:1px solid #806638;
+border-radius:18px;
+padding:12px;
+margin:25px 0 15px
+}
+.banks{
+display:flex;
+gap:6px;
+width:100%;
+margin-bottom:20px
+}
+.banks button{
+flex:1;
+min-width:0;
+font-size:clamp(10px,3.1vw,14px);
+padding:15px 2px;
+margin:0;
+background:#101010;
+color:#dfbd75;
+border:1px solid #806638;
+border-radius:10px
+}
+.banks button.active{
+background:#dfbd75;
+color:#111
+}
 .iban{
 display:block;
 width:100%;
-font-size:clamp(10px,3.3vw,16px);
+font-size:clamp(8px,3vw,16px);
 font-weight:bold;
 color:#dfbd75;
 white-space:nowrap;
-padding:15px 4px;
+padding:17px 2px;
 border:1px solid #806638;
 border-radius:12px;
 user-select:all;
+letter-spacing:0;
+font-variant-numeric:tabular-nums
 }
-a,button{display:block;width:100%;padding:17px;margin:12px 0;border:1px solid #806638;border-radius:12px;background:#202020;color:#dfbd75;text-decoration:none;font-size:17px;font-weight:bold;cursor:pointer}
+a,button{
+display:block;
+width:100%;
+padding:17px;
+margin:12px 0;
+border:1px solid #806638;
+border-radius:12px;
+background:#202020;
+color:#dfbd75;
+text-decoration:none;
+font-size:17px;
+font-weight:bold;
+cursor:pointer
+}
 button{background:#dfbd75;color:#111}
-footer{color:#dfbd75;font-size:14px;line-height:1.8;margin-top:30px}
-.logo{font-size:55px}
+#status{
+color:#dfbd75;
+font-size:13px;
+min-height:16px
+}
+footer{
+color:#dfbd75;
+font-size:14px;
+line-height:1.8;
+margin-top:30px
+}
 </style>
 </head>
 <body>
@@ -35,31 +95,98 @@ footer{color:#dfbd75;font-size:14px;line-height:1.8;margin-top:30px}
 <div class="logo">📱</div>
 <h1>ÇINAR TELEKOM</h1>
 <h2>TEKNOLOJİ MERKEZİ</h2>
+
 <div class="panel">
-<h3>🏦 Garanti BBVA</h3>
+
+<div class="banks">
+<button class="active" onclick="selectBank(0)" aria-pressed="true">Garanti BBVA</button>
+<button onclick="selectBank(1)" aria-pressed="false">İş Bankası</button>
+<button onclick="selectBank(2)" aria-pressed="false">VakıfBank</button>
+</div>
+
+<h3 id="bankName">🏦 Garanti BBVA</h3>
 <p>Hesap Sahibi</p>
-<strong>Kadir Demir</strong>
+<strong id="owner">Kadir Demir</strong>
 <p>IBAN Numarası</p>
-<p class="iban">TR56 0006 2001 0000 0006 2957 36</p>
+<p class="iban" id="iban">TR56 0006 2001 0000 0006 2957 36</p>
 <button onclick="copyIBAN()">IBAN KOPYALA</button>
 <p id="status" role="status"></p>
+
 </div>
+
 <a href="https://www.instagram.com/cinartelekom/">📸 Instagram</a>
 <a href="https://www.facebook.com/share/1ANV3f1k6G/?mibextid=wwXIfr">Facebook</a>
 <a href="https://wa.me/905332523366">💬 WhatsApp</a>
 <a href="tel:+905332523366">📞 Bizi Arayın</a>
 <a href="https://www.google.com/maps/search/?api=1&query=Cinar+Telekom+Alasehir">📍 Mağaza Konumumuz</a>
-<footer>Sevgi Yolu İş Bankası Altı<br>Alaşehir / Manisa<br><br>GÜVEN • KALİTE • TEKNOLOJİ</footer>
+
+<footer>
+Sevgi Yolu İş Bankası Altı<br>
+Alaşehir / Manisa<br><br>
+GÜVEN • KALİTE • TEKNOLOJİ
+</footer>
 </main>
+
 <script>
+const accounts=[
+{
+bank:"Garanti BBVA",
+owner:"Kadir Demir",
+iban:"TR560006200100000006295736"
+},
+{
+bank:"İş Bankası",
+owner:"Kadir Demir",
+iban:"TR860006400000135210575299"
+},
+{
+bank:"VakıfBank",
+owner:"Sevinç Demir",
+iban:"TR850001500158007310718371"
+}
+];
+
+let selected=0;
+
+function fitIBAN(){
+const el=document.getElementById("iban");
+el.style.fontSize="";
+let size=parseFloat(getComputedStyle(el).fontSize);
+while(el.scrollWidth>el.clientWidth && size>1){
+size-=0.25;
+el.style.fontSize=size+"px";
+}
+}
+
+function selectBank(index){
+selected=index;
+const account=accounts[index];
+
+document.getElementById("bankName").textContent="🏦 "+account.bank;
+document.getElementById("owner").textContent=account.owner;
+document.getElementById("iban").textContent=account.iban.match(/.{1,4}/g).join(" ");
+document.getElementById("status").textContent="";
+
+document.querySelectorAll(".banks button").forEach((btn,i)=>{
+btn.classList.toggle("active",i===index);
+btn.setAttribute("aria-pressed",String(i===index));
+});
+
+fitIBAN();
+}
+
 async function copyIBAN(){
+const account=accounts[selected];
 try{
-await navigator.clipboard.writeText("TR560006200100000006295736");
-document.getElementById("status").textContent="IBAN kopyalandı ✓";
+await navigator.clipboard.writeText(account.iban);
+document.getElementById("status").textContent=account.bank+" IBAN kopyalandı ✓";
 }catch(e){
 document.getElementById("status").textContent="IBAN numarasını basılı tutarak kopyalayabilirsiniz.";
 }
 }
+
+window.addEventListener("resize",fitIBAN);
+selectBank(0);
 </script>
 </body>
 </html>
